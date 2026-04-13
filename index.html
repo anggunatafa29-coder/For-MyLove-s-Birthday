@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f0b5cf 0%, #ffa0ce 100%);
+            --glass-bg: rgba(255, 255, 255, 0.2);
+            --envelope-color: #d63072; 
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; padding: 0; 
+            font-family: 'Poppins', sans-serif; 
+            color: white; 
+        }
+        
+        body { 
+            background: var(--bg-gradient); 
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            overflow-x: hidden;
+        }
+
+        .mobile-screen {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            display: flex;
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            padding: 30px 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: absolute;
+            top: 0; left: 0; height: 100%;
+        }
+
+        .active { display: flex; animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Font Judul Estetik (Halaman 2, 3, 4) */
+        .aesthetic-title {
+            font-family: 'Playfair Display', serif;
+            font-style: normal;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* === Halaman 1: Login === */
+        .login-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 40px 25px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.3);
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        h2 { font-weight: 600; margin-bottom: 20px; }
+        
+        input {
+            display: block; width: 100%; padding: 15px; margin: 12px 0;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 12px; font-size: 16px;
+            color: white; outline: none;
+        }
+        input::placeholder { color: rgba(255,255,255,0.8); }
+
+        .btn-main {
+            background: white; 
+            color: #ff8a9e; 
+            border: none;
+            width: 100%; padding: 15px; border-radius: 12px; cursor: pointer;
+            font-weight: 600; font-size: 16px; margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            text-decoration: none;
+        }
+
+        /* === Halaman 2: Amplop === */
+        .envelope-wrapper {
+            position: relative;
+            width: 300px; height: 200px;
+            margin-bottom: 30px;
+        }
+        .envelope-front {
+            position: absolute; bottom: 0; width: 100%; height: 100%;
+            background: var(--envelope-color);
+            border-radius: 5px; z-index: 10;
+        }
+        .envelope-flap {
+            position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 120px solid var(--envelope-color);
+            transform-origin: top;
+            transition: transform 1s ease;
+            z-index: 11;
+        }
+        .letter-card {
+            position: absolute; bottom: 5px; left: 10px; right: 10px;
+            height: 180px;
+            background: white;
+            padding: 20px; border-radius: 5px;
+            z-index: 5; transition: all 1s ease;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .letter-card h3 { 
+            font-family: 'Playfair Display', serif; 
+            font-style: italic; 
+            color: #d63072 !important; 
+        }
+        .letter-card p { color: #d63072 !important; }
+
+        .open-flap .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+        .slide-out-letter .letter-card { transform: translateY(-130px); height: 250px; z-index: 15; }
+
+        /* === Halaman 4: Galeri Memory Card === */
+        .photo-container {
+            width: 100%;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .memory-card {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .memory-card img {
+            width: 100%;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .memory-card .caption {
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .memory-card .caption h4 {
+            color: #d63072;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .memory-card .caption p {
+            color: #d63072;
+            font-size: 13px;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        .btn-restart { 
+            background: white;
+            color: #ff8a9e; 
+            width: auto; padding: 12px 30px; 
+            margin-top: 25px;
+        }
+
+        video {
+            width: 100%; border-radius: 15px;
+            margin-bottom: 20px; border: 3px solid rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-screen">
+
+        <div id="page1" class="page active">
+            <div class="login-card">
+                <h2>Hallo Cintaku❤️</h2>
+                <input type="text" id="username" placeholder="Nama Kamu">
+                <input type="password" id="password" placeholder="Password">
+                <button class="btn-main" onclick="checkLogin()">Masuk</button>
+            </div>
+        </div>
+
+        <div id="page2" class="page">
+            <h1 class="aesthetic-title" style="font-size: 45px; margin-bottom: 40px;">Digital Card</h1>
+            <div class="envelope-wrapper" id="envelopeWrapper">
+                <div class="envelope-flap"></div>
+                <div class="envelope-front"></div>
+                <div class="letter-card">
+                    <p style="font-size: 20px;">🎀</p>
+                    <h3 style="font-size: 16px;">Happy Birthday Sayangku🩷🎈</h3>
+                    <p style="font-size: 12px; margin-top: 5px;">Terima kasih ya sudah hadir di dunia dan ada di sampingku. Semoga tahun ini membawa kebahagiaan yang berlimpah untuk kamu ya sayang.</p>
+                    <p style="font-size: 11px; margin-top: auto;">14.04.2004 - 14.04.2026</p>
+                </div>
+            </div>
+            <button class="btn-main" id="btnTo3" style="display:none; width: auto; padding: 12px 30px;" onclick="showPage(3)">Next</button>
+        </div>
+
+        <div id="page3" class="page">
+            <h2 class="aesthetic-title" style="margin-bottom: 25px; font-size: 24px;">Little Memory of Your Birthday🎥</h2>
+            <video controls><source src="video1.mp4" type="video/mp4"></video>
+            <video controls><source src="video2.mp4" type="video/mp4"></video>
+            <button class="btn-main" style="width: auto; padding: 12px 30px;" onclick="showPage(4)">Next</button>
+        </div>
+
+        <div id="page4" class="page">
+            <h2 class="aesthetic-title" style="font-size: 28px; margin-bottom: 20px;">Forever and Always</h2>
+            
+            <div class="photo-container">
+                <div class="memory-card">
+                    <img src="foto1.jpeg" alt="Kenangan 1">
+                    <div class="caption">
+                        <h4>Memory Birthday 1</h4>
+                        <p>Foto setelah tiup lilin sayang</p>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <img src="foto2.jpeg" alt="Kenangan 2">
+                    <div class="caption">
+                        <h4>Memory Birthday 2</h4>
+                        <p>Bahagia banget bisa ngerayain ulang tahun kamu sayang. "Lihat cewek cantik sampai tidak kedip hahaha"</p>
+                    </div>
+                </div>
+                
+                <div class="memory-card">
+                    <img src="foto3.jpeg" alt="Kenangan 3">
+                    <div class="caption">
+                        <h4>Memory Birthday 3</h4>
+                        <p>Lucuuuu gaya random yang penting foto</p>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <img src="foto4.jpeg" alt="Kenangan 4">
+                    <div class="caption">
+                        <h4>Memory Birthday 4</h4>
+                        <p>Yesssss, mam spesial di ulang tahun pangeran belalang kesayangan</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-main btn-restart" onclick="location.reload()">Kembali ke Awal</button>
+        </div>
+
+    </div>
+
+    <script>
+        function showPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+            
+            if(num === 2) startAnim();
+        }
+
+        function checkLogin() {
+            const p = document.getElementById('password').value;
+            if(p === "140404") showPage(2); else alert("Password salah!");
+        }
+
+        function startAnim() {
+            const w = document.getElementById('envelopeWrapper');
+            const btn = document.getElementById('btnTo3');
+            w.classList.remove('open-flap', 'slide-out-letter');
+            btn.style.display = 'none';
+
+            setTimeout(() => {
+                w.classList.add('open-flap');
+                setTimeout(() => {
+                    w.classList.add('slide-out-letter');
+                    setTimeout(() => { btn.style.display = 'block'; }, 1000);
+                }, 1000);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
